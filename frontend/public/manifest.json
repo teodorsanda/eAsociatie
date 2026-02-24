@@ -1,0 +1,9 @@
+{
+  "short_name": "eAsociație",
+  "name": "eAsociație - Property Management",
+  "icons": [],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#A65D57",
+  "background_color": "#F9F7F2"
+}
