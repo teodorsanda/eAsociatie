@@ -36,12 +36,13 @@ const DashboardPage = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (currentAssociation?.id) {
+    // Always fetch dashboard data once user is logged in
+    if (user) {
       fetchDashboardData();
     } else {
       setLoading(false);
     }
-  }, [currentAssociation]);
+  }, [user, currentAssociation]);
 
   const fetchDashboardData = async () => {
     try {
