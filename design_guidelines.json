@@ -1,0 +1,177 @@
+{
+  "identity": {
+    "persona": "E1: The Anti-AI Designer",
+    "mission": "Create a distinctive, accessible, and warm housing association platform that breaks the 'sterile SaaS' mold.",
+    "core_principles": [
+      "Fusion over Imitation: Blend 'Fintech Trust' with 'Community Warmth'.",
+      "Emotion First: Every screen should feel like a helpful neighbor, not a tax auditor.",
+      "Content is King: Financial data must be crystal clear; community news must be engaging.",
+      "Negative Space: Use whitespace to reduce cognitive load, especially for older users."
+    ],
+    "anti_patterns": [
+      "No generic 'SaaS Blue' or 'Tech Purple'.",
+      "No 'Inter' for headings. Use character.",
+      "No 100% width tables without padding.",
+      "No robotic 'AI' iconography."
+    ]
+  },
+  "typography": {
+    "headings": {
+      "family": "Manrope",
+      "weights": ["600", "700", "800"],
+      "usage": "All section titles, page headers, and card titles. Use tight tracking.",
+      "install": "@fontsource/manrope"
+    },
+    "body": {
+      "family": "Inter",
+      "weights": ["400", "500"],
+      "usage": "General text, data tables, inputs.",
+      "install": "@fontsource/inter"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "usage": "Transaction IDs, meter readings, reference codes.",
+      "install": "@fontsource/jetbrains-mono"
+    }
+  },
+  "colors": {
+    "palette_name": "Organic Community (Archetype 1)",
+    "primary": {
+      "DEFAULT": "#A65D57",
+      "foreground": "#FFFFFF",
+      "description": "Terracotta/Clay. Used for primary actions, buttons, active states. Represents physical building materials and warmth."
+    },
+    "secondary": {
+      "DEFAULT": "#5F6F52",
+      "foreground": "#FFFFFF",
+      "description": "Sage/Olive Green. Used for success states, financial positives, and secondary accents."
+    },
+    "background": {
+      "DEFAULT": "#F9F7F2",
+      "description": "Bone White. A warm off-white that reduces eye strain compared to pure white."
+    },
+    "surface": {
+      "DEFAULT": "#FFFFFF",
+      "description": "Pure white for cards and distinct content areas to create depth against the bone background."
+    },
+    "text": {
+      "primary": "#1A1A1A",
+      "secondary": "#5C5C5C",
+      "tertiary": "#858585"
+    },
+    "border": {
+      "DEFAULT": "#E5E0D8",
+      "description": "Warm Grey. Subtle separation."
+    },
+    "status": {
+      "success": "#2E7D32",
+      "warning": "#ED6C02",
+      "error": "#D32F2F",
+      "info": "#0288D1"
+    }
+  },
+  "layout": {
+    "grid_system": "Bento Grid (Mobile-First)",
+    "spacing": "Generous. Use p-6 or p-8 for cards. Gap-6 for grids.",
+    "container": "Max-width 1280px for dashboard, centered.",
+    "strategies": {
+      "dashboard": {
+        "type": "Bento",
+        "rules": [
+          "Hero (Balance/Status): col-span-full md:col-span-8",
+          "Quick Actions: col-span-4",
+          "Recent Activity: col-span-4 row-span-2",
+          "Announcements: col-span-8"
+        ]
+      },
+      "marketing_login": {
+        "type": "Split Screen",
+        "rules": [
+          "Left: 40% Brand/Form (Clean)",
+          "Right: 60% Image (Immersive, sticky)"
+        ]
+      }
+    }
+  },
+  "components": {
+    "library": "shadcn/ui",
+    "customization_rules": [
+      "Radius: rounded-xl (12px) for cards, rounded-lg (8px) for buttons/inputs.",
+      "Shadows: shadow-sm for cards, shadow-md for hover states.",
+      "Borders: 1px solid border-border.",
+      "Inputs: bg-surface focus:ring-2 focus:ring-primary/20 focus:border-primary."
+    ],
+    "required_components": [
+      "button", "card", "input", "label", "select", "tabs",
+      "avatar", "badge", "calendar", "dialog", "dropdown-menu",
+      "form", "sheet", "skeleton", "table", "toast", "separator"
+    ],
+    "special_components": {
+      "sonner": "For toast notifications (install: npx shadcn-ui@latest add sonner)",
+      "charts": "Recharts (via shadcn charts) for financial data."
+    }
+  },
+  "assets": {
+    "image_urls": {
+      "login_hero": {
+        "url": "https://images.unsplash.com/photo-1758957851828-5179f0e06985?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBhcGFydG1lbnQlMjBidWlsZGluZyUyMGV4dGVyaW9yJTIwc3Vubnl8ZW58MHx8fHwxNzcxOTQ3ODQ2fDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Modern sunny apartment building with lawn",
+        "usage": "Login page side image"
+      },
+      "community_vibe": {
+        "url": "https://images.unsplash.com/photo-1752700064245-caa940f9b6dc?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NjZ8MHwxfHNlYXJjaHw0fHxoYXBweSUyMGRpdmVyc2UlMjBuZWlnaGJvcnMlMjB0YWxraW5nfGVufDB8fHx8MTc3MTk0Nzg0N3ww&ixlib=rb-4.1.0&q=85",
+        "alt": "Friends gathering in backyard",
+        "usage": "Announcements or Community Dashboard section"
+      },
+      "maintenance_hero": {
+        "url": "https://images.pexels.com/photos/16509869/pexels-photo-16509869.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Worker fixing pipes",
+        "usage": "Maintenance request page header or card"
+      },
+      "admin_desk": {
+        "url": "https://images.unsplash.com/photo-1598795737928-5918df4205fb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwaG9tZSUyMG9mZmljZSUyMGRlc2t8ZW58MHx8fHwxNzcxOTQ3ODUwfDA&ixlib=rb-4.1.0&q=85",
+        "alt": "Minimalist desk with laptop",
+        "usage": "Admin dashboard overview background (with overlay)"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px for elegance. 2px for active states."
+    }
+  },
+  "universal_guidelines": {
+    "principles": [
+      "Avoid 'AI Slop': No generic gradients, no default shadows.",
+      "Depth: Use z-index and subtle overlays to create hierarchy.",
+      "Motion: All interactive elements must have a transition (e.g., transition-all duration-200).",
+      "Accessibility: Ensure 4.5:1 contrast ratio. Use darker shades of primary colors for text."
+    ],
+    "testing": {
+      "attribute": "data-testid",
+      "format": "kebab-case-role"
+    },
+    "conventions": {
+      "components": "Named exports",
+      "pages": "Default exports",
+      "hooks": "use[Name]"
+    }
+  },
+  "instructions_to_main_agent": {
+    "setup": [
+      "The /app/frontend folder DOES NOT EXIST. You must create it.",
+      "Initialize a Vite + React + TypeScript project in /app/frontend.",
+      "Install Tailwind CSS and configure it with the colors defined above.",
+      "Install Shadcn/UI and add the requested components.",
+      "Install 'lucide-react' for icons.",
+      "Install 'react-router-dom' for navigation.",
+      "Install 'axios' or 'tanstack-query' for API calls."
+    ],
+    "file_structure": [
+      "/app/frontend/src/components/ui - Shadcn components",
+      "/app/frontend/src/components/common - Reusable custom components",
+      "/app/frontend/src/pages - Route components",
+      "/app/frontend/src/layouts - Dashboard/Auth layouts",
+      "/app/frontend/src/services - API integration"
+    ]
+  }
+}
