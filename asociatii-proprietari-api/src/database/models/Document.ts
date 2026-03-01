@@ -18,6 +18,7 @@ export enum DocumentAccess {
   ADMIN_ONLY = 'admin_only',     // Doar administratorii
   OWNERS_ONLY = 'owners_only',   // Doar proprietarii
   ALL_RESIDENTS = 'all_residents', // Toti rezidentii
+  SELECTED_USERS = 'selected_users', // Doar utilizatorii selectati
 }
 
 interface DocumentAttributes {
@@ -30,6 +31,7 @@ interface DocumentAttributes {
   type: DocumentType;
   folderId?: string;
   access: DocumentAccess;
+  selectedUsers?: string; // JSON array of user IDs for SELECTED_USERS access
   
   // File info
   fileName: string;
@@ -65,6 +67,7 @@ export class Document extends Model<DocumentAttributes, DocumentCreationAttribut
   public type!: DocumentType;
   public folderId?: string;
   public access!: DocumentAccess;
+  public selectedUsers?: string;
   public fileName!: string;
   public fileSize!: number;
   public mimeType!: string;
@@ -140,6 +143,12 @@ Document.init(
       type: DataTypes.ENUM(...Object.values(DocumentAccess)),
       allowNull: false,
       defaultValue: DocumentAccess.OWNERS_ONLY,
+    },
+    selectedUsers: {
+      type: DataTypes.JSONB,
+      allowNull: true,
+      defaultValue: [],
+      field: 'selected_users',
     },
     fileName: {
       type: DataTypes.STRING(500),

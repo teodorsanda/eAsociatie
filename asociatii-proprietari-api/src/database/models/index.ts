@@ -8,13 +8,15 @@ import { MonthlyExpenseList, ExpenseListStatus } from './MonthlyExpenseList';
 import { ExpenseLineItem, ExpenseAllocationType, ExpenseCategory, ExpenseVATType } from './ExpenseLineItem';
 import { ApartmentCharge, ChargeStatus } from './ApartmentCharge';
 import { Payment, PaymentStatus, PaymentSource } from './Payment';
-import { Meeting, MeetingType, MeetingStatus } from './Meeting';
+import { Meeting, MeetingType, MeetingStatus, CalendarProvider } from './Meeting';
 import { MaintenanceRequest, MaintenanceCategory, MaintenanceStatus, MaintenancePriority, MaintenanceRequestType } from './MaintenanceRequest';
 import { Announcement, AnnouncementType, AnnouncementTarget } from './Announcement';
 import { Document, DocumentType, DocumentAccess } from './Document';
 import { Message, MessageType, MessageStatus } from './Message';
 import { Vendor, VendorCategory, VendorStatus } from './Vendor';
 import { UserAssociation } from './UserAssociation';
+import { AuditLog, AuditAction, AuditResource } from './AuditLog';
+import { UtilityPayment, UtilityType, UtilityPaymentStatus, PaymentFrequency } from './UtilityPayment';
 
 // =======================
 // ASSOCIATION DEFINITIONS
@@ -384,6 +386,46 @@ Vendor.belongsTo(Association, {
   as: 'association',
 });
 
+// UtilityPayment - Association
+Association.hasMany(UtilityPayment, {
+  foreignKey: 'associationId',
+  as: 'utilityPayments',
+});
+
+UtilityPayment.belongsTo(Association, {
+  foreignKey: 'associationId',
+  as: 'association',
+});
+
+// UtilityPayment - Apartment
+Apartment.hasMany(UtilityPayment, {
+  foreignKey: 'apartmentId',
+  as: 'utilityPayments',
+});
+
+UtilityPayment.belongsTo(Apartment, {
+  foreignKey: 'apartmentId',
+  as: 'apartment',
+});
+
+// UtilityPayment - Owner User
+UtilityPayment.belongsTo(User, {
+  foreignKey: 'ownerId',
+  as: 'owner',
+});
+
+// UtilityPayment - Tenant User
+UtilityPayment.belongsTo(User, {
+  foreignKey: 'tenantId',
+  as: 'tenant',
+});
+
+// UtilityPayment - CreatedBy User
+UtilityPayment.belongsTo(User, {
+  foreignKey: 'createdById',
+  as: 'creator',
+});
+
 // =======================
 // EXPORT ALL MODELS
 // =======================
@@ -432,6 +474,14 @@ export {
   VendorCategory,
   VendorStatus,
   UserAssociation,
+  AuditLog,
+  AuditAction,
+  AuditResource,
+  UtilityPayment,
+  UtilityType,
+  UtilityPaymentStatus,
+  PaymentFrequency,
+  CalendarProvider,
 };
 
 export default {
@@ -478,4 +528,12 @@ export default {
   VendorCategory,
   VendorStatus,
   UserAssociation,
+  AuditLog,
+  AuditAction,
+  AuditResource,
+  UtilityPayment,
+  UtilityType,
+  UtilityPaymentStatus,
+  PaymentFrequency,
+  CalendarProvider,
 };

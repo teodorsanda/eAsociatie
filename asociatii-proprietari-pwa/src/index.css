@@ -1,0 +1,608 @@
+/* Apple + macOS Glass Effect Design System */
+@import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@400;500;600;700&family=SF+Pro+Text:wght@400;500;600&display=swap');
+
+:root {
+  /* Apple Color Palette */
+  --system-blue: #007AFF;
+  --system-green: #34C759;
+  --system-red: #FF3B30;
+  --system-orange: #FF9500;
+  --system-yellow: #FFCC00;
+  --systemPink: #FF2D55;
+  --systemPurple: #AF52DE;
+  --systemTeal: #5AC8FA;
+  --systemIndigo: #5856D6;
+  
+  /* macOS Glass Background */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-strong: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  
+  /* Light Mode */
+  --systemBackground: linear-gradient(135deg, #F5F5F7 0%, #E8E8ED 50%, #D1D1D6 100%);
+  --secondarySystemBackground: var(--glass-bg);
+  --label: #000000;
+  --secondaryLabel: #3C3C43;
+  --tertiaryLabel: #3C3C4399;
+  --separator: rgba(60, 60, 67, 0.29);
+  
+  /* Typography */
+  --fontDisplay: 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fontText: 'SF Pro Text', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 34px;
+  
+  /* Corner Radius */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-xl2: 28px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--fontText);
+  background: var(--systemBackground);
+  background-attachment: fixed;
+  color: var(--label);
+  line-height: 1.4;
+  min-height: 100vh;
+}
+
+/* Glass Morphism Effect - macOS 26 Style */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-strong {
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-xl);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.08),
+    0 1px 4px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* App Container */
+.app {
+  min-height: 100vh;
+  background: var(--systemBackground);
+}
+
+/* Apple Header with Glass */
+.header {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  padding: 60px var(--spacing-md) var(--spacing-md);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--glass-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+}
+
+.header h1 {
+  font-family: var(--fontDisplay);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  background: linear-gradient(135deg, #000 0%, #666 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.header button {
+  background: linear-gradient(135deg, var(--systemBlue) 0%, #0056CC 100%);
+  border: none;
+  color: white;
+  padding: 10px 24px;
+  border-radius: 24px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 14px rgba(0, 122, 255, 0.35);
+}
+
+.header button:active {
+  transform: scale(0.96) translateY(1px);
+  box-shadow: 0 2px 8px rgba(0, 122, 255, 0.3);
+}
+
+/* Large Title Style */
+.page-title {
+  font-family: var(--fontDisplay);
+  font-size: 40px;
+  font-weight: 700;
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
+  letter-spacing: 0.4px;
+  background: linear-gradient(135deg, #000 0%, #434344 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass Card Container */
+.glass-container {
+  margin: 0 var(--spacing-lg) var(--spacing-lg);
+}
+
+/* Quick Actions Grid - Glass Style */
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  margin: 0 var(--spacing-lg);
+}
+
+.quick-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing-lg) var(--spacing-sm);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.quick-action:active {
+  transform: scale(0.94);
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.quick-action-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  margin-bottom: var(--spacing-sm);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.quick-action p {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondaryLabel);
+  text-align: center;
+}
+
+/* Stats Cards - Glass */
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-md);
+  padding: 0 var(--spacing-lg);
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-xl);
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 
+    0 6px 20px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card h3 {
+  font-family: var(--fontDisplay);
+  font-size: 36px;
+  font-weight: 700;
+}
+
+.stat-card p {
+  font-size: 14px;
+  color: var(--secondaryLabel);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+.stat-card.accent-blue h3 { 
+  background: linear-gradient(135deg, #007AFF 0%, #0056CC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-card.accent-green h3 { 
+  background: linear-gradient(135deg, #34C759 0%, #248A3D 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-card.accent-orange h3 { 
+  background: linear-gradient(135deg, #FF9500 0%, #CC7700 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-card.accent-red h3 { 
+  background: linear-gradient(135deg, #FF3B30 0%, #CC2F26 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section Headers */
+.section-header {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--tertiaryLabel);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-md);
+  font-weight: 700;
+}
+
+/* Glass List */
+.glass-list {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-radius: var(--radius-xl);
+  margin: 0 var(--spacing-lg);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 
+    0 6px 24px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.glass-list-item {
+  display: flex;
+  align-items: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--separator);
+  transition: all 0.2s ease;
+}
+
+.glass-list-item:last-child {
+  border-bottom: none;
+}
+
+.glass-list-item:active {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.glass-list-item-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-right: var(--spacing-md);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.glass-list-item-content {
+  flex: 1;
+}
+
+.glass-list-item-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--label);
+}
+
+.glass-list-item-subtitle {
+  font-size: 14px;
+  color: var(--secondaryLabel);
+  margin-top: 2px;
+}
+
+.glass-list-item-chevron {
+  color: var(--tertiaryLabel);
+  font-size: 22px;
+  font-weight: 300;
+}
+
+/* Badge */
+.badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.badge-success { 
+  background: rgba(52, 199, 89, 0.15); 
+  color: #248A3D; 
+}
+.badge-warning { 
+  background: rgba(255, 149, 0, 0.15); 
+  color: #CC7700; 
+}
+.badge-danger { 
+  background: rgba(255, 59, 48, 0.15); 
+  color: #CC2F26; 
+}
+.badge-info { 
+  background: rgba(0, 122, 255, 0.15); 
+  color: #0056CC; 
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 80px var(--spacing-lg);
+}
+
+.empty-state-icon {
+  font-size: 72px;
+  margin-bottom: var(--spacing-md);
+  filter: grayscale(0.3);
+}
+
+/* Login Page - Glass Style */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-lg);
+  background: linear-gradient(135deg, #F5F5F7 0%, #E8E8ED 50%, #D1D1D6 100%);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 48px 40px;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
+  border-radius: var(--radius-xl2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 24px 60px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+}
+
+.login-logo {
+  font-size: 80px;
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.1));
+}
+
+.login-title {
+  font-family: var(--fontDisplay);
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: var(--spacing-xs);
+  background: linear-gradient(135deg, #000 0%, #666 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.login-subtitle {
+  text-align: center;
+  color: var(--secondaryLabel);
+  font-size: 15px;
+  margin-bottom: var(--spacing-xl);
+}
+
+.form-group {
+  margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--secondaryLabel);
+  margin-bottom: var(--spacing-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 17px;
+  color: var(--label);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.form-group input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.2);
+}
+
+.form-group input::placeholder {
+  color: var(--tertiaryLabel);
+}
+
+.glass-btn {
+  width: 100%;
+  padding: 18px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-btn-primary {
+  background: linear-gradient(135deg, #007AFF 0%, #0056CC 100%);
+  color: white;
+  box-shadow: 0 6px 20px rgba(0, 122, 255, 0.35);
+}
+
+.glass-btn-primary:active {
+  transform: scale(0.98);
+  box-shadow: 0 3px 10px rgba(0, 122, 255, 0.3);
+}
+
+.glass-btn:disabled {
+  opacity: 0.5;
+}
+
+.login-footer {
+  text-align: center;
+  margin-top: var(--spacing-xl);
+  font-size: 15px;
+  color: var(--secondaryLabel);
+}
+
+.login-footer a {
+  color: var(--system-blue);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Floating Action Button - Glass */
+.fab {
+  position: fixed;
+  bottom: 34px;
+  right: 34px;
+  width: 60px;
+  height: 60px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+  color: white;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 8px 24px rgba(0, 122, 255, 0.4),
+    0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.fab:active {
+  transform: scale(0.92);
+  box-shadow: 0 4px 16px rgba(0, 122, 255, 0.35);
+}
+
+/* Search Bar - Glass */
+.glass-search {
+  margin: var(--spacing-lg);
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.glass-search input {
+  flex: 1;
+  border: none;
+  background: none;
+  font-size: 17px;
+  margin-left: var(--spacing-sm);
+  color: var(--label);
+}
+
+.glass-search input:focus {
+  outline: none;
+}
+
+/* Animations */
+@keyframes glassFadeIn {
+  from { 
+    opacity: 0; 
+    transform: translateY(16px) scale(0.98);
+    backdrop-filter: blur(0px);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) scale(1);
+    backdrop-filter: blur(24px);
+  }
+}
+
+.animate-in {
+  animation: glassFadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+}
+
+/* Scrollbar - macOS Style */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
+}

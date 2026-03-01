@@ -8,9 +8,12 @@ import {
   Apartment,
   User,
   Association,
+  UserAssociation,
+  UserRole,
 } from '../database/models';
-import { authenticate, requireAssociation, AuthenticatedRequest } from '../middleware/auth';
+import { authenticate, authorize, requireAssociation, AuthenticatedRequest } from '../middleware/auth';
 import { ValidationError, NotFoundError } from '../middleware/errorHandler';
+import { Op } from 'sequelize';
 
 const router = Router();
 
@@ -111,6 +114,114 @@ router.get('/:associationId/:id', authenticate, requireAssociation, async (req: 
     if (!payment) throw new NotFoundError('Plata nu a fost găsită');
 
     res.json({ success: true, data: payment });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// PUT /api/v1/payments/:associationId/:id - Edit payment (Admin only)
+router.put('/:associationId/:id', authenticate, requireAssociation, authorize(UserRole.PROPERTY_ADMIN, UserRole.ASSOCIATION_ADMIN), async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+  try {
+    const { id } = req.params;
+    const user = (req as any).user;
+    const updateData = req.body;
+
+    const payment = await Payment.findByPk(id);
+
+    if (!payment) {
+      throw new NotFoundError('Plata nu a fost găsită');
+    }
+
+    // Verify admin access
+    const userAssociation = await UserAssociation.findOne({
+      where: {
+        userId: user.id,
+        associationId: payment.associationId,
+        role: { [Op.in]: [UserRole.PROPERTY_ADMIN, UserRole.ASSOCIATION_ADMIN] },
+      },
+    });
+
+    if (!userAssociation) {
+      return res.status(403).json({
+        success: false,
+        message: 'Acces refuzat',
+      });
+    }
+
+    // Admin can update status and other fields
+    const allowedFields = [
+      'status',
+      'amount',
+      'paymentDate',
+      'method',
+      'source',
+      'bankReference',
+      'transactionId',
+      'principalAmount',
+      'penaltyAmount',
+      'advanceAmount',
+      'notes',
+      'receiptNumber',
+    ];
+
+    const filteredData: any = {};
+    for (const field of allowedFields) {
+      if (updateData[field] !== undefined) {
+        filteredData[field] = updateData[field];
+      }
+    }
+
+    // Handle status changes
+    if (updateData.status) {
+      if (updateData.status === PaymentStatus.COMPLETED) {
+        filteredData.processedAt = new Date();
+      } else if (updateData.status === PaymentStatus.FAILED) {
+        filteredData.failedAt = new Date();
+      } else if (updateData.status === PaymentStatus.CANCELLED) {
+        filteredData.processedAt = undefined;
+      }
+    }
+
+    await payment.update(filteredData);
+
+    res.json({
+      success: true,
+      message: 'Plata a fost actualizată',
+      data: payment,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// PATCH /api/v1/payments/:associationId/:id/status - Update payment status
+router.patch('/:associationId/:id/status', authenticate, requireAssociation, authorize(UserRole.PROPERTY_ADMIN, UserRole.ASSOCIATION_ADMIN), async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+  try {
+    const { id } = req.params;
+    const { status, failureReason } = req.body;
+
+    const payment = await Payment.findByPk(id);
+
+    if (!payment) {
+      throw new NotFoundError('Plata nu a fost găsită');
+    }
+
+    const updateData: any = { status };
+
+    if (status === PaymentStatus.COMPLETED) {
+      updateData.processedAt = new Date();
+    } else if (status === PaymentStatus.FAILED) {
+      updateData.failedAt = new Date();
+      updateData.failureReason = failureReason;
+    }
+
+    await payment.update(updateData);
+
+    res.json({
+      success: true,
+      message: 'Statusul plății a fost actualizat',
+      data: payment,
+    });
   } catch (error) {
     next(error);
   }

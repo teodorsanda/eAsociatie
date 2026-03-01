@@ -1,10 +1,26 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt, { SignOptions } from 'jsonwebtoken';
 import { User, UserRole, UserStatus, UserAssociation, ManagementCompany, Association } from '../database/models';
+import { isBlacklisted } from '../services/redis';
 import { Op } from 'sequelize';
 
 const JWT_SECRET = process.env.JWT_SECRET;
 const JWT_EXPIRES_IN = process.env.JWT_EXPIRES_IN || '7d';
+
+// Parse JWT expiration to seconds for blacklist TTL
+const parseExpiresInToSeconds = (expiresIn: string): number => {
+  const match = expiresIn.match(/^(\d+)([dhms])$/);
+  if (!match) return 7 * 24 * 60 * 60; // Default 7 days
+  const value = parseInt(match[1]);
+  const unit = match[2];
+  switch (unit) {
+    case 'd': return value * 24 * 60 * 60;
+    case 'h': return value * 60 * 60;
+    case 'm': return value * 60;
+    case 's': return value;
+    default: return 7 * 24 * 60 * 60;
+  }
+};
 
 // Throw error if JWT_SECRET is not set in production
 if (!JWT_SECRET && process.env.NODE_ENV === 'production') {
@@ -70,6 +86,17 @@ export const authenticate = async (
     }
 
     const token = authHeader.substring(7);
+    
+    // Check if token is blacklisted
+    const blacklisted = await isBlacklisted(token);
+    if (blacklisted) {
+      res.status(401).json({
+        success: false,
+        message: 'Token-ul a fost revocat',
+      });
+      return;
+    }
+    
     const payload = verifyToken(token);
 
     const user = await User.findByPk(payload.userId);

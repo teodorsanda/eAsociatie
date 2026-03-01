@@ -106,6 +106,49 @@ router.post('/:associationId/:id/publish', authenticate, requireAssociation, aut
   }
 });
 
+// PUT /api/v1/announcements/:associationId/:id - Edit announcement (Admin only)
+router.put('/:associationId/:id', authenticate, requireAssociation, authorize(UserRole.PROPERTY_ADMIN, UserRole.ASSOCIATION_ADMIN), async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+  try {
+    const { id } = req.params;
+    const { title, content, type, target, priority, attachments, isPinned, showOnDashboard, expiresAt } = req.body;
+    
+    const announcement = await Announcement.findByPk(id);
+    if (!announcement) throw new NotFoundError('Anunțul nu a fost găsit');
+
+    // Update the announcement
+    await announcement.update({
+      ...(title && { title }),
+      ...(content && { content }),
+      ...(type && { type }),
+      ...(target && { target }),
+      ...(priority && { priority }),
+      ...(attachments && { attachments }),
+      ...(isPinned !== undefined && { isPinned }),
+      ...(showOnDashboard !== undefined && { showOnDashboard }),
+      ...(expiresAt !== undefined && { expiresAt }),
+    });
+
+    res.json({ success: true, message: 'Anunțul a fost actualizat', data: announcement });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// PATCH /api/v1/announcements/:associationId/:id/unpublish - Unpublish announcement
+router.patch('/:associationId/:id/unpublish', authenticate, requireAssociation, authorize(UserRole.PROPERTY_ADMIN, UserRole.ASSOCIATION_ADMIN), async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+  try {
+    const { id } = req.params;
+    const announcement = await Announcement.findByPk(id);
+    if (!announcement) throw new NotFoundError('Anunțul nu a fost găsit');
+    if (!announcement.isPublished) throw new ValidationError('Anunțul nu este publicat');
+
+    await announcement.update({ isPublished: false });
+    res.json({ success: true, message: 'Anunțul a fost retras', data: announcement });
+  } catch (error) {
+    next(error);
+  }
+});
+
 // DELETE /api/v1/announcements/:associationId/:id
 router.delete('/:associationId/:id', authenticate, requireAssociation, authorize(UserRole.PROPERTY_ADMIN, UserRole.ASSOCIATION_ADMIN), async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
   try {

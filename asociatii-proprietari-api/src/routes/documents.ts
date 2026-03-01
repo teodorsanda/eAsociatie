@@ -165,3 +165,45 @@ router.delete('/:associationId/:id', authenticate, requireAssociation, authorize
 });
 
 export default router;
+
+// POST /api/v1/documents/:associationId/upload - Upload document
+router.post(
+  '/:associationId/upload',
+  authenticate,
+  requireAssociation,
+  uploadDocument.single('document'),
+  async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+    try {
+      const { associationId } = req.params;
+      const { name, description, type = DocumentType.OTHER, access = DocumentAccess.OWNERS_ONLY, folderId } = req.body;
+
+      if (!req.file) {
+        throw new ValidationError('Nu s-a încărcat niciun fișier');
+      }
+
+      const documentUrl = getFileUrl(req.file.filename, 'documents');
+
+      const document = await Document.create({
+        associationId,
+        name: name || req.file.originalname,
+        description,
+        type,
+        access,
+        fileUrl: documentUrl,
+        fileSize: req.file.size,
+        fileType: req.file.mimetype,
+        uploadedById: req.user!.id,
+        folderId: folderId || null,
+        isArchived: false,
+      });
+
+      res.status(201).json({
+        success: true,
+        message: 'Document încărcat cu succes',
+        data: document,
+      });
+    } catch (error) {
+      next(error);
+    }
+  }
+);

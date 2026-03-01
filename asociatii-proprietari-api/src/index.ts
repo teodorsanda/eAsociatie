@@ -16,8 +16,13 @@ import messageRoutes from './routes/messages';
 import vendorRoutes from './routes/vendors';
 import userRoutes from './routes/users';
 import reportRoutes from './routes/reports';
+import auditRoutes from './routes/audit';
+import utilityPaymentRoutes from './routes/utilityPayments';
+import scheduledTasksRoutes from './routes/scheduledTasks';
+import scheduledTasks from './services/scheduledTasks';
 import { errorHandler } from './middleware/errorHandler';
 import { requestLogger } from './middleware/requestLogger';
+import { auditMiddleware } from './middleware/audit';
 import path from 'path';
 
 dotenv.config();
@@ -79,6 +84,12 @@ app.use('/api/v1/messages', messageRoutes);
 app.use('/api/v1/vendors', vendorRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/reports', reportRoutes);
+app.use('/api/v1/audit', auditRoutes);
+app.use('/api/v1/utility-payments', utilityPaymentRoutes);
+app.use('/api/v1/tasks', scheduledTasksRoutes);
+
+// Audit middleware (after routes to capture responses)
+app.use(auditMiddleware);
 
 // Error handling
 app.use(errorHandler);

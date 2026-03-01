@@ -175,6 +175,57 @@ router.post('/:associationId/:id/confirm', authenticate, requireAssociation, asy
   }
 });
 
+// POST /api/v1/maintenance/:associationId/:id/resolve - Admin resolves maintenance request
+router.post('/:associationId/:id/resolve', authenticate, requireAssociation, authorize(UserRole.PROPERTY_ADMIN, UserRole.ASSOCIATION_ADMIN), async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+  try {
+    const { id } = req.params;
+    const { resolution, resolutionNotes, actualCost } = req.body;
+
+    const request = await MaintenanceRequest.findByPk(id);
+    if (!request) throw new NotFoundError('Cererea de intervenție nu a fost găsită');
+
+    await request.update({
+      status: MaintenanceStatus.RESOLVED,
+      resolution,
+      resolutionNotes,
+      actualCost,
+      completedAt: new Date(),
+    });
+
+    res.json({
+      success: true,
+      message: 'Cererea a fost rezolvată',
+      data: request,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
+// POST /api/v1/maintenance/:associationId/:id/reject - Admin rejects maintenance request
+router.post('/:associationId/:id/reject', authenticate, requireAssociation, authorize(UserRole.PROPERTY_ADMIN, UserRole.ASSOCIATION_ADMIN), async (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+  try {
+    const { id } = req.params;
+    const { reason } = req.body;
+
+    const request = await MaintenanceRequest.findByPk(id);
+    if (!request) throw new NotFoundError('Cererea de intervenție nu a fost găsită');
+
+    await request.update({
+      status: MaintenanceStatus.REJECTED,
+      resolutionNotes: reason,
+    });
+
+    res.json({
+      success: true,
+      message: 'Cererea a fost respinsă',
+      data: request,
+    });
+  } catch (error) {
+    next(error);
+  }
+});
+
 // Helper function
 async function generateRequestNumber(associationId: string): Promise<string> {
   const year = new Date().getFullYear();

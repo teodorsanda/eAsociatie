@@ -41,11 +41,14 @@ interface UserAttributes {
   marketingConsent: boolean;
   gdprConsent: boolean;
   gdprConsentDate?: Date;
+  // Password reset fields
+  passwordResetToken?: string;
+  passwordResetExpires?: Date;
   createdAt?: Date;
   updatedAt?: Date;
 }
 
-interface UserCreationAttributes extends Optional<UserAttributes, 'id' | 'avatar' | 'emailVerified' | 'mfaEnabled' | 'mfaSecret' | 'lastLoginAt' | 'failedLoginAttempts' | 'preferredLanguage' | 'marketingConsent' | 'gdprConsent'> {}
+interface UserCreationAttributes extends Optional<UserAttributes, 'id' | 'avatar' | 'emailVerified' | 'mfaEnabled' | 'mfaSecret' | 'lastLoginAt' | 'failedLoginAttempts' | 'preferredLanguage' | 'marketingConsent' | 'gdprConsent' | 'passwordResetToken' | 'passwordResetExpires'> {}
 
 export class User extends Model<UserAttributes, UserCreationAttributes> implements UserAttributes {
   public id!: string;
@@ -72,6 +75,9 @@ export class User extends Model<UserAttributes, UserCreationAttributes> implemen
   public marketingConsent!: boolean;
   public gdprConsent!: boolean;
   public gdprConsentDate?: Date;
+  // Password reset fields
+  public passwordResetToken?: string;
+  public passwordResetExpires?: Date;
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
 
@@ -207,6 +213,17 @@ User.init(
       type: DataTypes.DATE,
       allowNull: true,
       field: 'gdpr_consent_date',
+    },
+    // Password reset fields
+    passwordResetToken: {
+      type: DataTypes.STRING(255),
+      allowNull: true,
+      field: 'password_reset_token',
+    },
+    passwordResetExpires: {
+      type: DataTypes.DATE,
+      allowNull: true,
+      field: 'password_reset_expires',
     },
   },
   {

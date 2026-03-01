@@ -27,6 +27,12 @@ export enum AttendanceType {
   ONLINE = 'online',
 }
 
+export enum CalendarProvider {
+  GOOGLE = 'google',
+  APPLE = 'apple',
+  NONE = 'none',
+}
+
 interface MeetingAttributes {
   id: string;
   associationId: string;
@@ -62,6 +68,13 @@ interface MeetingAttributes {
   startedAt?: Date;
   endedAt?: Date;
   
+  // Calendar Sync
+  calendarProvider: CalendarProvider;
+  googleCalendarEventId?: string;
+  appleCalendarEventId?: string;
+  calendarSyncEnabled: boolean;
+  calendarSyncedAt?: Date;
+  
   createdAt?: Date;
   updatedAt?: Date;
 }
@@ -92,6 +105,11 @@ export class Meeting extends Model<MeetingAttributes, MeetingCreationAttributes>
   public publishedAt?: Date;
   public startedAt?: Date;
   public endedAt?: Date;
+  public calendarProvider!: CalendarProvider;
+  public googleCalendarEventId?: string;
+  public appleCalendarEventId?: string;
+  public calendarSyncEnabled!: boolean;
+  public calendarSyncedAt?: Date;
   public readonly createdAt!: Date;
   public readonly updatedAt!: Date;
 
@@ -230,6 +248,32 @@ Meeting.init(
       type: DataTypes.DATE,
       allowNull: true,
       field: 'ended_at',
+    },
+    calendarProvider: {
+      type: DataTypes.ENUM(...Object.values(CalendarProvider)),
+      allowNull: false,
+      defaultValue: CalendarProvider.NONE,
+      field: 'calendar_provider',
+    },
+    googleCalendarEventId: {
+      type: DataTypes.STRING(255),
+      allowNull: true,
+      field: 'google_calendar_event_id',
+    },
+    appleCalendarEventId: {
+      type: DataTypes.STRING(255),
+      allowNull: true,
+      field: 'apple_calendar_event_id',
+    },
+    calendarSyncEnabled: {
+      type: DataTypes.BOOLEAN,
+      defaultValue: false,
+      field: 'calendar_sync_enabled',
+    },
+    calendarSyncedAt: {
+      type: DataTypes.DATE,
+      allowNull: true,
+      field: 'calendar_synced_at',
     },
   },
   {
